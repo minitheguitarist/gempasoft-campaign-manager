@@ -14,7 +14,7 @@ export async function createBackup(): Promise<boolean> {
         // 1. Get Paths
         const appDataDirPath = await appDataDir();
         const productsFile = await join(appDataDirPath, PRODUCTS_FILE);
-        const imagesDir = await join(appDataDirPath, IMAGES_DIR);
+
 
         // 2. Add products.json
         if (await exists(productsFile)) {
