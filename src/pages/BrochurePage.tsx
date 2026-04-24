@@ -22,6 +22,7 @@ export default function BrochurePage({ storeName }: BrochurePageProps) {
     // Brochure State
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
+    const [isDiscountList, setIsDiscountList] = useState(true);
     const [items, setItems] = useState<(BrochureItem | null)[]>([]); // Array matching grid size
 
     // Modal State
@@ -211,6 +212,22 @@ export default function BrochurePage({ storeName }: BrochurePageProps) {
                         </div>
                     </div>
 
+                    <div className="mb-6 pt-4 border-t border-gray-100">
+                        <div className="flex items-center justify-between p-3 bg-emerald-50/50 rounded-lg border border-emerald-100">
+                            <span className="text-sm font-bold text-emerald-800">İndirim Listesi mi?</span>
+                            <div className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-gray-200">
+                                <input
+                                    type="checkbox"
+                                    checked={isDiscountList}
+                                    onChange={(e) => setIsDiscountList(e.target.checked)}
+                                    className="absolute h-5 w-10 cursor-pointer opacity-0 z-10"
+                                />
+                                <span className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${isDiscountList ? 'translate-x-5' : 'translate-x-0'}`}></span>
+                                <span className={`absolute inset-0 rounded-full transition-colors duration-200 ease-in-out ${isDiscountList ? 'bg-emerald-500' : 'bg-gray-200'}`}></span>
+                            </div>
+                        </div>
+                    </div>
+
                     <button
                         onClick={handleExport}
                         disabled={exporting}
@@ -252,7 +269,7 @@ export default function BrochurePage({ storeName }: BrochurePageProps) {
                         </div>
 
                         <div className="bg-yellow-400 text-emerald-950 px-6 py-2 rounded-full font-black text-lg uppercase tracking-wider drop-shadow-xl transform rotate-2 border-2 border-white/20 relative top-1 flex flex-col items-center justify-center text-center leading-tight">
-                            İndirim Listesi
+                            {isDiscountList ? "İNDİRİM LİSTESİ" : "FİYAT LİSTESİ"}
                         </div>
                     </div>
 
@@ -330,7 +347,7 @@ export default function BrochurePage({ storeName }: BrochurePageProps) {
                                     >
                                         {item ? (
                                             <>
-                                                {(item.showDiscountRate ?? true) && (
+                                                {(item.isDiscount !== false && (item.showDiscountRate ?? true)) && (
                                                     <div className={styles.badgeClass}>
                                                         <div className="flex flex-col items-center leading-none">
                                                             <span className={styles.badgeText}>%{item.discountRate}</span>
@@ -350,10 +367,12 @@ export default function BrochurePage({ storeName }: BrochurePageProps) {
                                                     <div className={styles.nameClass}>{item.product.name}</div>
 
                                                     <div className={styles.priceContainer}>
-                                                        <span className={styles.oldPriceClass}>
-                                                            {item.oldPrice} ₺
-                                                            <div className="absolute top-1/2 left-[-10%] w-[120%] h-[2px] bg-red-600/90 -rotate-12 transform -translate-y-1/2 origin-center rounded-full pointer-events-none"></div>
-                                                        </span>
+                                                        {item.isDiscount !== false && (
+                                                            <span className={styles.oldPriceClass}>
+                                                                {item.oldPrice} ₺
+                                                                <div className="absolute top-1/2 left-[-10%] w-[120%] h-[2px] bg-red-600/90 -rotate-12 transform -translate-y-1/2 origin-center rounded-full pointer-events-none"></div>
+                                                            </span>
+                                                        )}
                                                         <span className={styles.newPriceClass}>{item.newPrice} ₺</span>
                                                     </div>
                                                 </div>

@@ -13,4 +13,5 @@ export interface BrochureItem {
     newPrice: number;
     discountRate?: number;
     showDiscountRate?: boolean;
+    isDiscount?: boolean;
 }
